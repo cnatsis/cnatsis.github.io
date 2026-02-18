@@ -9,9 +9,9 @@ subtitle:
 
 # `whoami`
 
-My name is Christos Natsis, I am a Lead Data Engineer with demonstrated professional experience in consulting services, hands-on experience and broad interest in data technologies, federated data platforms and data mesh, stream processing and event-driven systems, DevOps, cloud computing and enterprise product development.
+My name is Christos Natsis, I am a data & software engineer with demonstrated professional experience in enterprise product development & engineering, consulting services, hands-on experience and broad interest in data technologies, federated data platforms and data mesh, stream processing and event-driven systems, DevOps and cloud computing.
 
-`#dataengineering` `#datamesh` `#analytics` `#microservices` `#aws` `#azure`
+`#dataengineering` `#productengineering` `#datamesh` `#analytics` `#microservices` `#aws` `#azure`
 
 <!-- <a href="/tags#big data" class="btn btn-primary tag-btn"><i class="fas fa-tag" aria-hidden="true"></i>&nbsp;big data</a> -->
 <!-- <a href="/tags#data analytics" class="btn btn-primary tag-btn"><i class="fas fa-tag" aria-hidden="true"></i>&nbsp;data analytics</a> -->
