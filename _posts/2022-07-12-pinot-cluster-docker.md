@@ -1,9 +1,12 @@
 ---
 layout: post
-title: Spin up an Apache Pinot cluster using Docker
+title: "Run an Apache Pinot Cluster with Docker Compose (Step-by-Step)"
 # subtitle: Welcome to my blog!
 comments: false
 social-share: false
+share-title: "Run an Apache Pinot Cluster with Docker Compose"
+share-description: "Step-by-step guide to running a local Apache Pinot cluster with Docker Compose: controller, broker, server and minion setup, then ingesting and querying sample data."
+share-img: /assets/img/pinot-docker-cluster/Pinot_Architecture.png
 gh-repo: cnatsis/pinot-cluster-docker
 gh-badge: [star, fork, follow]
 tags: [apache-pinot, analytics, real-time, realtime-analytics, olap, docker, devops]
@@ -26,7 +29,7 @@ Pinot supports various integrations with other systems, some of which include <a
 </p>
 
 <p>
-Apache Pinot is availabe as a managed service from <a href="https://startree.ai/" target="_blank">StarTree</a> Cloud.
+Apache Pinot is available as a managed service from <a href="https://startree.ai/" target="_blank">StarTree</a> Cloud.
 </p>
 </div>
 
@@ -85,7 +88,7 @@ In order to support multi-tenancy among Pinot servers, Pinot has be configured c
 </p>
 </div>
 
-![Apache Pinot Architecture](../assets/img/pinot-docker-cluster/Pinot_Architecture.png){: .mx-auto.d-block :}
+![Apache Pinot Architecture]({{ '/assets/img/pinot-docker-cluster/Pinot_Architecture.webp' | relative_url }}){: .mx-auto.d-block width="546" height="525" loading="lazy"}
 <p align = "center">
 Fig. 1: Apache Pinot Architecture
 </p>
@@ -314,7 +317,7 @@ docker-compose up -d
 
 Navigate to <a href="http://localhost:9001" target="_blank">localhost:9001</a> to check the Pinot cluster, its components and the query console. The memory consumption just to spin up the services is approximately 6GB and the time for all services to start is about 5-10 minutes (depending on the machine). It is highly recommended to use multiple machines to host the several containers of the cluster, as this setup is memory exhaustive to host in a single machine.
 
-![Apache Pinot User Interface](../assets/img/pinot-docker-cluster/Pinot_UI.png){: .mx-auto.d-block :}
+![Apache Pinot User Interface]({{ '/assets/img/pinot-docker-cluster/Pinot_UI.webp' | relative_url }}){: .mx-auto.d-block width="1600" height="828" loading="lazy"}
 <p align = "center">
 Fig. 2: Apache Pinot user interface
 </p>
@@ -352,7 +355,7 @@ docker exec -it pinot-controller-1-1 \
 
 Once the ingestion is completed, the table will be shown in the `Cluster Manager` view and can be queried using Pinot's `Query Console`. 
 
-![Apache Pinot tables](../assets/img/pinot-docker-cluster/pinot-tables.png){: .mx-auto.d-block :}
+![Apache Pinot tables]({{ '/assets/img/pinot-docker-cluster/pinot-tables.webp' | relative_url }}){: .mx-auto.d-block width="1600" height="828" loading="lazy"}
 <p align = "center">
 Fig. 3: Apache Pinot tables
 </p>
@@ -370,7 +373,7 @@ ORDER BY
   num_of_songs desc
 ```
 
-![Apache Pinot Query Console](../assets/img/pinot-docker-cluster/pinot-query.png){: .mx-auto.d-block :}
+![Apache Pinot Query Console]({{ '/assets/img/pinot-docker-cluster/pinot-query.webp' | relative_url }}){: .mx-auto.d-block width="1600" height="828" loading="lazy"}
 <p align = "center">
 Fig. 4: Apache Pinot Query Console
 </p>

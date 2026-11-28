@@ -23,7 +23,11 @@
     {%- endif -%}
   {% endcapture %}
 
-  <title>Christos Natsis | Technology Blog</title>
+  {%- if page.layout == 'home' or title contains site.author -%}
+  <title>{% if page.layout == 'home' %}{{ site.title | strip_html | xml_escape }}{% else %}{{ title }}{% endif %}</title>
+  {%- else -%}
+  <title>{{ title }} | {{ site.author }}</title>
+  {%- endif -%}
 
   {% if site.author %}
   <meta name="author" content="{{ site.author }}">
@@ -99,6 +103,8 @@
       {{ page.thumbnail-img }}
     {%- elsif site.avatar -%}
       {{ site.avatar }}
+    {%- elsif site.share-img -%}
+      {{ site.share-img }}
     {% endif %}
   {%- endcapture -%}
   {%- assign img=img | strip -%}
@@ -121,6 +127,8 @@
   <meta property="og:url" content="{{ page.url | absolute_url | strip_index }}">
   <link rel="canonical" href="{{ page.url | absolute_url | strip_index }}">
   {% endif %}
+
+  {% include json-ld.html description=description img=img %}
 
   {% if img != "" and img != site.avatar %}
   <meta name="twitter:card" content="summary_large_image">
