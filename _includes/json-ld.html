@@ -1,0 +1,73 @@
+{%- comment -%}
+  Structured data (schema.org JSON-LD).
+  Posts get BlogPosting; the home page gets WebSite + Person; the about page gets ProfilePage.
+{%- endcomment -%}
+{%- capture person -%}
+{
+    "@type": "Person",
+    "@id": "{{ '/#person' | absolute_url }}",
+    "name": {{ site.author | jsonify }},
+    "url": "{{ '/about/' | absolute_url }}",
+    "image": "{{ '/assets/img/christos-natsis-pic.webp' | absolute_url }}",
+    "jobTitle": "Data & Software Engineer",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Morphion Tech",
+      "url": "https://www.morphion.io"
+    },
+    "sameAs": [
+      "https://github.com/{{ site.social-network-links.github }}",
+      "https://www.linkedin.com/in/{{ site.social-network-links.linkedin }}",
+      "https://twitter.com/{{ site.social-network-links.twitter }}",
+      "https://stackoverflow.com/users/{{ site.social-network-links.stackoverflow }}"
+    ]
+  }
+{%- endcapture -%}
+{%- if page.id -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": {{ page.title | strip_html | jsonify }},
+  "description": {{ include.description | strip | jsonify }},
+  {%- if include.img != "" %}
+  "image": "{{ include.img | absolute_url }}",
+  {%- endif %}
+  "datePublished": "{{ page.date | date_to_xmlschema }}",
+  "dateModified": "{{ page.last-updated | default: page.date | date_to_xmlschema }}",
+  "url": "{{ page.url | absolute_url }}",
+  "mainEntityOfPage": "{{ page.url | absolute_url }}",
+  {%- if page.tags.size > 0 %}
+  "keywords": {{ page.tags | join: ", " | jsonify }},
+  {%- endif %}
+  "author": {{ person }},
+  "publisher": { "@id": "{{ '/#person' | absolute_url }}" }
+}
+</script>
+{%- elsif page.layout == 'home' -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "{{ '/#website' | absolute_url }}",
+      "name": {{ site.title | jsonify }},
+      "url": "{{ '/' | absolute_url }}",
+      "description": {{ include.description | strip | jsonify }},
+      "publisher": { "@id": "{{ '/#person' | absolute_url }}" }
+    },
+    {{ person }}
+  ]
+}
+</script>
+{%- elsif page.url == '/about/' -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": "{{ page.url | absolute_url }}",
+  "mainEntity": {{ person }}
+}
+</script>
+{%- endif -%}

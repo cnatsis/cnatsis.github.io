@@ -1,15 +1,18 @@
 ---
 layout: page
-title: About me
+title: About Christos Natsis
 subtitle: 
+share-description: "Christos Natsis is a data & software engineer working on data platforms, data mesh, stream processing, event-driven systems, DevOps and cloud (AWS, Azure)."
 ---
 <div style="text-align: center;">
-<img src="{{ 'assets/img/christos-natsis-pic.jpg' | relative_url }}" style="position: relative; width:200px; height:200px; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0.5rem rgba(0, 0, 0, .8); -webkit-box-shadow: 0 0 0.3125rem rgba(0, 0, 0, .8); -moz-box-shadow: 0 0 0.5rem rgba(0, 0, 0, .8);" alt="Christos Natsis" /> 
+<img src="{{ 'assets/img/christos-natsis-pic.webp' | relative_url }}" width="200" height="200" style="position: relative; width:200px; height:200px; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0.5rem rgba(0, 0, 0, .8); -webkit-box-shadow: 0 0 0.3125rem rgba(0, 0, 0, .8); -moz-box-shadow: 0 0 0.5rem rgba(0, 0, 0, .8);" alt="Christos Natsis" /> 
 </div>
 
-# `whoami`
+## `whoami`
 
 My name is Christos Natsis, I am a data & software engineer with demonstrated professional experience in enterprise product development & engineering, consulting services, hands-on experience and broad interest in data technologies, federated data platforms and data mesh, stream processing and event-driven systems, DevOps and cloud computing.
+
+Through [Morphion Tech](https://www.morphion.io), I work with startups and enterprises as a fractional CTO and senior engineer on software, data and AI systems, from first architecture to delivery.
 
 `#dataengineering` `#productengineering` `#datamesh` `#analytics` `#microservices` `#aws` `#azure`
 
